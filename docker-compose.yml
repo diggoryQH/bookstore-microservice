@@ -1,0 +1,191 @@
+version: "3.9"
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports: [ "5672:5672", "15672:15672" ]
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: rabbitmq-diagnostics -q ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  auth-service:
+    build: ./auth-service
+    ports: [ "8012:8000" ]
+    extra_hosts: [ "host.docker.internal:host-gateway" ]
+    environment:
+      - DB_NAME=auth-service
+      - DB_USER=postgres
+      - DB_PASSWORD=Hung200204@
+      - DB_HOST=host.docker.internal
+      - DB_PORT=5432
+      - JWT_SECRET=bookstore-jwt-secret-2024
+      - CUSTOMER_SERVICE_URL=http://customer-service:8000
+    depends_on:
+      - rabbitmq
+
+  staff-service:
+    build: ./staff-service
+    ports: [ "8001:8000" ]
+    extra_hosts: [ "host.docker.internal:host-gateway" ]
+    environment:
+      - DB_NAME=staff-service
+      - DB_USER=postgres
+      - DB_PASSWORD=Hung200204@
+      - DB_HOST=host.docker.internal
+      - DB_PORT=5432
+      - RABBITMQ_HOST=rabbitmq
+
+  manager-service:
+    build: ./manager-service
+    ports: [ "8002:8000" ]
+    extra_hosts: [ "host.docker.internal:host-gateway" ]
+    environment:
+      - DB_NAME=manager-service
+      - DB_USER=postgres
+      - DB_PASSWORD=Hung200204@
+      - DB_HOST=host.docker.internal
+      - DB_PORT=5432
+      - RABBITMQ_HOST=rabbitmq
+
+  customer-service:
+    build: ./customer-service
+    ports: [ "8003:8000" ]
+    extra_hosts: [ "host.docker.internal:host-gateway" ]
+    environment:
+      - DB_NAME=customer-service
+      - DB_USER=postgres
+      - DB_PASSWORD=Hung200204@
+      - DB_HOST=host.docker.internal
+      - DB_PORT=5432
+      - RABBITMQ_HOST=rabbitmq
+
+  catalog-service:
+    build: ./catalog-service
+    ports: [ "8004:8000" ]
+    extra_hosts: [ "host.docker.internal:host-gateway" ]
+    environment:
+      - DB_NAME=catalog-service
+      - DB_USER=postgres
+      - DB_PASSWORD=Hung200204@
+      - DB_HOST=host.docker.internal
+      - DB_PORT=5432
+      - RABBITMQ_HOST=rabbitmq
+
+  book-service:
+    build: ./book-service
+    ports: [ "8005:8000" ]
+    extra_hosts: [ "host.docker.internal:host-gateway" ]
+    environment:
+      - DB_NAME=book-service
+      - DB_USER=postgres
+      - DB_PASSWORD=Hung200204@
+      - DB_HOST=host.docker.internal
+      - DB_PORT=5432
+      - RABBITMQ_HOST=rabbitmq
+
+  cart-service:
+    build: ./cart-service
+    ports: [ "8006:8000" ]
+    extra_hosts: [ "host.docker.internal:host-gateway" ]
+    environment:
+      - DB_NAME=cart-service
+      - DB_USER=postgres
+      - DB_PASSWORD=Hung200204@
+      - DB_HOST=host.docker.internal
+      - DB_PORT=5432
+      - RABBITMQ_HOST=rabbitmq
+
+  order-service:
+    build: ./order-service
+    ports: [ "8007:8000" ]
+    extra_hosts: [ "host.docker.internal:host-gateway" ]
+    environment:
+      - DB_NAME=order-service
+      - DB_USER=postgres
+      - DB_PASSWORD=Hung200204@
+      - DB_HOST=host.docker.internal
+      - DB_PORT=5432
+      - RABBITMQ_HOST=rabbitmq
+    depends_on:
+      - rabbitmq
+      - pay-service
+      - ship-service
+      - cart-service
+
+  ship-service:
+    build: ./ship-service
+    ports: [ "8008:8000" ]
+    extra_hosts: [ "host.docker.internal:host-gateway" ]
+    environment:
+      - DB_NAME=ship-service
+      - DB_USER=postgres
+      - DB_PASSWORD=Hung200204@
+      - DB_HOST=host.docker.internal
+      - DB_PORT=5432
+      - RABBITMQ_HOST=rabbitmq
+
+  pay-service:
+    build: ./pay-service
+    ports: [ "8009:8000" ]
+    extra_hosts: [ "host.docker.internal:host-gateway" ]
+    environment:
+      - DB_NAME=pay-service
+      - DB_USER=postgres
+      - DB_PASSWORD=Hung200204@
+      - DB_HOST=host.docker.internal
+      - DB_PORT=5432
+      - RABBITMQ_HOST=rabbitmq
+
+  comment-rate-service:
+    build: ./comment-rate-service
+    ports: [ "8010:8000" ]
+    extra_hosts: [ "host.docker.internal:host-gateway" ]
+    environment:
+      - DB_NAME=comment-rate-service
+      - DB_USER=postgres
+      - DB_PASSWORD=Hung200204@
+      - DB_HOST=host.docker.internal
+      - DB_PORT=5432
+      - RABBITMQ_HOST=rabbitmq
+
+  recommender-ai-service:
+    build: ./recommender-ai-service
+    ports: [ "8011:8000" ]
+    extra_hosts: [ "host.docker.internal:host-gateway" ]
+    environment:
+      - DB_NAME=recommender-ai-service
+      - DB_USER=postgres
+      - DB_PASSWORD=Hung200204@
+      - DB_HOST=host.docker.internal
+      - DB_PORT=5432
+      - RABBITMQ_HOST=rabbitmq
+
+  api-gateway:
+    build: ./api-gateway
+    ports: [ "8000:8000" ]
+    extra_hosts: [ "host.docker.internal:host-gateway" ]
+    environment:
+      - DB_NAME=api-gateway
+      - DB_USER=postgres
+      - DB_PASSWORD=Hung200204@
+      - DB_HOST=host.docker.internal
+      - DB_PORT=5432
+      - AUTH_SERVICE_URL=http://auth-service:8000
+    depends_on:
+      - auth-service
+      - staff-service
+      - manager-service
+      - customer-service
+      - catalog-service
+      - book-service
+      - cart-service
+      - order-service
+      - ship-service
+      - pay-service
+      - comment-rate-service
+      - recommender-ai-service
+      - rabbitmq

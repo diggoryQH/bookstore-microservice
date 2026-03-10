@@ -1,0 +1,3 @@
+Watching for file changes with StatReloader
+Internal Server Error: /api/book/books/
+[10/Mar/2026 05:09:50] "GET /api/book/books/ HTTP/1.1" 500 156236

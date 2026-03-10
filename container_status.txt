@@ -1,0 +1,16 @@
+﻿bookstore-microservice-api-gateway-1 Up About a minute
+bookstore-microservice-order-service-1 Up About a minute
+bookstore-microservice-recommender-ai-service-1 Up About a minute
+bookstore-microservice-book-service-1 Up About a minute
+bookstore-microservice-manager-service-1 Up About a minute
+bookstore-microservice-ship-service-1 Up About a minute
+bookstore-microservice-pay-service-1 Up About a minute
+bookstore-microservice-staff-service-1 Up About a minute
+bookstore-microservice-comment-rate-service-1 Up About a minute
+bookstore-microservice-catalog-service-1 Up About a minute
+bookstore-microservice-auth-service-1 Up About a minute
+bookstore-microservice-customer-service-1 Up About a minute
+bookstore-microservice-cart-service-1 Up About a minute
+bookstore-microservice-rabbitmq-1 Up About a minute (healthy)
+rabbitmq Exited (0) 8 days ago
+sonar-qube Exited (130) 11 days ago

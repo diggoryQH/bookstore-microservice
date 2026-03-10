@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✧ Dành Cho Bạn ✧ BookStore</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #18181b;
+      --surface2: #27272a;
+      --border: rgba(255, 255, 255, 0.08);
+      --primary: #c084fc;
+      --primary-glow: rgba(192, 132, 252, 0.2);
+      --accent: #f472b6;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --success: #34d399;
+      --danger: #ef4444;
+      --warning: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: radial-gradient(circle at 85% 90%, rgba(244, 114, 182, 0.05), transparent 35%);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 9, 11, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-style: italic;
+      color: #fff;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 99px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .header {
+      padding: 60px 5% 40px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin-bottom: 16px;
+      background: linear-gradient(to right, #fff, #a1a1aa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+      padding: 0 5%;
+    }
+
+    .tab {
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-family: 'Outfit';
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .tab:hover,
+    .tab.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 0 5% 80px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(244, 114, 182, 0.4);
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(244, 114, 182, 0.15);
+    }
+
+    .cover-wrap {
+      width: 100%;
+      height: 260px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.6s;
+    }
+
+    .card:hover .cover {
+      transform: scale(1.05);
+    }
+
+    .cover-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--surface) 5%, transparent 50%);
+    }
+
+    .ai-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      border: 1px solid rgba(244, 114, 182, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .author {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .btn-add {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 99px;
+      font-weight: 600;
+      font-family: 'Outfit';
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-add:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px var(--primary-glow);
+    }
+
+    .btn-add:active {
+      transform: scale(0.95);
+    }
+
+    .empty-state {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 80px 0;
+      color: var(--muted);
+    }
+
+    .empty-state h3 {
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1000;
+      background: rgba(24, 24, 27, 0.8);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--primary);
+      padding: 16px 24px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary-glow);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+
+<body>
+  <nav id="nav">
+    <a href="/" class="brand">BookStore.</a>
+    <div class="nav-links">
+      <a href="/">Khám Phá</a>
+      <a href="/ui/books/">Thư Viện</a>
+      <span id="nav-auth-links">
+        <a href="/ui/login/">Đăng Nhập</a>
+        <a href="/ui/register/">Đăng Ký</a>
+      </span>
+      <span id="nav-user-links" style="display:none">
+        <a href="#" id="nav-cart-link">Giỏ Hàng</a>
+        <a href="#" id="nav-orders-link">Đơn Hàng</a>
+        <a href="#" id="nav-recommend-link" class="active">Dành Cho Bạn</a>
+        <a href="#" onclick="logout()" style="color:var(--error)">Đăng Xuất</a>
+        <span style="color:var(--primary);font-weight:600" id="nav-username"></span>
+      </span>
+    </div>
+  </nav>
+
+  <section class="header">
+    <h1>Khám Phá Tâm Điểm</h1>
+    <p>Thuật toán thông minh của chúng tôi đã tinh chọn riêng những ấn phẩm hoàn hảo nhất phù hợp với gu thưởng thức tri
+      thức của bạn.</p>
+  </section>
+
+
+
+  <div class="grid" id="grid">
+    <div class="empty-state">
+      <h3>Hệ thống đang phân tích...</h3>
+      <p>Đang tìm kiếm sách phù hợp với bạn nhất</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <div class="toast-icon">✨</div>
+    <div id="toastMsg" style="font-size:0.9rem;font-weight:500;">Thêm thành công!</div>
+  </div>
+
+  <script>
+    const COVERS = {
+      1: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=600",
+      2: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=600",
+      3: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=600",
+      4: "https://images.unsplash.com/photo-1476683874822-744764a243c9?auto=format&fit=crop&q=80&w=600",
+      5: "https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&q=80&w=600",
+      default: "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&q=80&w=600"
+    };
+
+    function getAuthToken() { return localStorage.getItem('jwt_token'); }
+    function getUser() { return JSON.parse(localStorage.getItem('user_info') || '{}'); }
+
+    let curCust = null;
+    let recs = [];
+    let bookMap = {};
+
+    // Auth state management
+    function updateNavAuth() {
+      const token = getAuthToken();
+      const userInfo = getUser();
+      const authLinks = document.getElementById('nav-auth-links');
+      const userLinks = document.getElementById('nav-user-links');
+
+      if (token && userInfo.name) {
+        authLinks.style.display = 'none';
+        userLinks.style.display = 'inline';
+        document.getElementById('nav-username').textContent = '👤 ' + userInfo.name;
+        curCust = userInfo.customer_id;
+        const cid = curCust || 1;
+        document.getElementById('nav-cart-link').href = '/ui/cart/' + cid + '/';
+        document.getElementById('nav-orders-link').href = '/ui/orders/' + cid + '/';
+        document.getElementById('nav-recommend-link').href = '/ui/recommendations/' + cid + '/';
+      } else {
+        authLinks.style.display = 'inline';
+        userLinks.style.display = 'none';
+        setTimeout(() => window.location.href = '/ui/login/', 1000);
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('jwt_token');
+      localStorage.removeItem('user_info');
+      window.location.href = '/';
+    }
+
+    async function init() {
+      if (!getAuthToken() || !getUser().customer_id) return;
+
+      try {
+        const res = await fetch('/api/book/books/');
+        let dat = await res.json();
+        let b = Array.isArray(dat.results) ? dat.results : dat;
+        if (Array.isArray(b)) b.forEach(x => bookMap[x.id] = x);
+      } catch (e) { }
+      fetchRecs();
+    }
+
+    async function fetchRecs() {
+      document.getElementById('grid').innerHTML = `<div class="empty-state"><h3>Đang phân tích dữ liệu...</h3></div>`;
+      try {
+        const res = await fetch(`/api/recommend/recommendations/?customer_id=${curCust}`, {
+          headers: { 'Authorization': 'Bearer ' + getAuthToken() }
+        });
+        if (res.ok) {
+          let dat = await res.json();
+          recs = Array.isArray(dat.results) ? dat.results : dat;
+          if (!Array.isArray(recs)) recs = [recs];
+          render();
+        } else throw new Error();
+      } catch (e) {
+        document.getElementById('grid').innerHTML = `<div class="empty-state"><h3>Không Thể Khởi Đoán</h3><p>Hệ thống AI đang bảo trì.</p></div>`;
+      }
+    }
+
+    function render() {
+      const el = document.getElementById('grid');
+      let arr = recs.filter(r => r.customer_id == curCust);
+      if (!arr.length) arr = recs; // fallback show all if API didn't filter
+
+      if (!arr.length) {
+        el.innerHTML = `<div class="empty-state"><h3>Chưa Đủ Dữ Liệu</h3><p>Hãy mua thêm sách để AI tìm hiểu sở thích của bạn.</p></div>`;
+        return;
+      }
+
+      el.innerHTML = arr.sort((a, b) => b.score - a.score).map((r, idx) => {
+        const b = bookMap[r.book_id] || { title: `Sách Tuyệt Phẩm #${r.book_id}`, author: 'Tác giả ẩn danh', price: 120000, category_id: 'default' };
+        const match = Math.round(r.score * 100);
+        const st = (idx === 0) ? 'Top Lựa Chọn' : (match > 85 ? 'Rất Phù Hợp' : 'Có Thể Thích');
+
+        return `
+        <div class="card">
+          <div class="cover-wrap">
+            <img class="cover" src="${COVERS[b.category_id] || COVERS.default}" alt="cover">
+            <div class="cover-overlay"></div>
+            <div class="ai-badge"><span>❖</span> Lựa Chọn ${match}%</div>
+          </div>
+          <div class="card-body">
+            <div style="font-size:0.75rem;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;font-weight:700;">${st}</div>
+            <h3 class="title">${b.title}</h3>
+            <div class="author">Bởi ${b.author}</div>
+            
+            <div class="card-footer">
+              <span class="price">${parseInt(b.price || 150000).toLocaleString()}₫</span>
+              <button class="btn-add" onclick="add(${r.book_id})">Bỏ Vào Túi</button>
+            </div>
+          </div>
+        </div>
+        `;
+      }).join('');
+    }
+
+    async function add(id) {
+      try {
+        const r = await fetch(`/api/cart/carts/${curCust}/items/`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + getAuthToken()
+          },
+          body: JSON.stringify({ book_id: id, quantity: 1 })
+        });
+        if (r.ok) showToast('Đã thêm ấn phẩm vào giỏ!');
+        else {
+          const data = await r.json();
+          showToast(data.detail || 'Không thể thêm vào giỏ', true);
+        }
+      } catch (e) { showToast('Lỗi kết nối', true); }
+    }
+
+    function showToast(msg, err = false) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.style.borderColor = err ? 'var(--danger)' : 'var(--primary)';
+      t.querySelector('.toast-icon').innerHTML = err ? '✕' : '✨';
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    updateNavAuth();
+    init();
+  </script>
+</body>
+
+</html>
