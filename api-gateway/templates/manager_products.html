@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✧ Kho Sản Phẩm ✧ Hệ Thống</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&subset=vietnamese,latin-ext&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09090b;
+            --surface: #18181b;
+            --surface2: #27272a;
+            --border: rgba(255, 255, 255, 0.08);
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.2);
+            --accent: #8b5cf6;
+            --text: #fafafa;
+            --muted: #a1a1aa;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.05), transparent 35%),
+                radial-gradient(circle at 85% 90%, rgba(139, 92, 246, 0.05), transparent 35%);
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 9, 11, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            font-style: italic;
+            color: #fff;
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 99px;
+            transition: 0.3s;
+        }
+
+        .nav-links a.active,
+        .nav-links a:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .header {
+            padding: 40px 5% 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .header p {
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        .layout {
+            padding: 0 5% 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 99px;
+            outline: none;
+            font-family: 'Outfit';
+            width: 300px;
+            transition: 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 6px 12px;
+        }
+
+        .btn-danger:hover {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .btn-edit {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 6px 12px;
+        }
+
+        .btn-edit:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .table-container {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th,
+        td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--muted);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .book-img {
+            width: 40px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        .b-title {
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .b-author {
+            font-size: 0.85rem;
+            color: var(--muted);
+            display: block;
+        }
+
+        .b-price {
+            font-weight: 600;
+            color: var(--success);
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #fff;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="/" class="brand">BookStore Manager.</a>
+        <div class="nav-links">
+            <a href="/ui/manager/orders/">Quản Lý Đơn Hàng</a>
+            <a href="/ui/manager/products/" class="active">Quản Lý Sản Phẩm</a>
+            <a href="#" onclick="logout()" style="color:var(--error); margin-left:20px;">Đăng Xuất</a>
+        </div>
+    </nav>
+
+    <div class="header">
+        <h1>Kho Sản Phẩm</h1>
+        <p>Quản lý danh mục, giá cả và tồn kho của Bookstore</p>
+    </div>
+
+    <div class="layout">
+        <div class="toolbar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Tìm kiếm sách, tác giả..." oninput="render()">
+            </div>
+            <button class="btn" onclick="openModal()">+ Thêm Sản Phẩm Mới</button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Thông Tin Sách</th>
+                        <th>Danh Mục</th>
+                        <th>Giá Bán</th>
+                        <th>Tồn Kho</th>
+                        <th style="text-align:right">Hành Động</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody">
+                    <tr>
+                        <td colspan="6" style="text-align:center; padding: 40px; color: var(--muted);">Đang tải dữ
+                            liệu...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- MODAL THẺM/SỬA SÁCH -->
+    <div class="modal-overlay" id="bookModal">
+        <div class="modal">
+            <h2 class="modal-title" id="modalTitle">Thêm Sản Phẩm Mới</h2>
+            <form id="bookForm" onsubmit="saveBook(event)">
+                <input type="hidden" id="bookId">
+                <div class="form-group">
+                    <label>Tên sản phẩm</label>
+                    <input type="text" id="title" required>
+                </div>
+                <div class="form-group">
+                    <label>Thương hiệu</label>
+                    <input type="text" id="author" required>
+                </div>
+                <div class="form-group">
+                    <label>SKU (Mã sản phẩm, duy nhất)</label>
+                    <input type="text" id="sku" required placeholder="Ví dụ: SKU-123456">
+                </div>
+                <div class="form-group">
+                    <label>Mô tả chi tiết</label>
+                    <textarea id="description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Ảnh bìa (URL liên kết)</label>
+                    <input type="url" id="image_url" placeholder="https://example.com/image.jpg">
+                </div>
+                <div style="display:flex; gap:15px;">
+                    <div class="form-group" style="flex:1;">
+                        <label>Giá bán (₫)</label>
+                        <input type="number" id="price" required min="0">
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label>Tồn kho</label>
+                        <input type="number" id="stock" required min="0">
+                    </div>
+                </div>
+                <div style="display:flex; gap:15px;">
+                    <div class="form-group" style="flex:1;">
+                        <label>Khối lượng (gram)</label>
+                        <input type="number" id="weight" required min="0" value="0">
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label>Nhà cung cấp</label>
+                        <select id="supplier">
+                            <option value="">-- Chọn nhà cung cấp --</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Danh mục</label>
+                    <select id="category_id" required>
+                        <option value="">-- Chọn danh mục --</option>
+                    </select>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn" style="background:transparent; border:1px solid var(--border);"
+                        onclick="closeModal()">Hủy</button>
+                    <button type="submit" class="btn" id="saveBtn">Lưu Lại</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const COVERS = {
+            1: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=40&w=100",
+            2: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=40&w=100",
+            3: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=40&w=100",
+            4: "https://images.unsplash.com/photo-1476683874822-744764a243c9?auto=format&fit=crop&q=40&w=100",
+            5: "https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&q=40&w=100",
+            default: "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&q=40&w=100"
+        };
+        let CAT_NAMES = { 1: "Văn Học", 2: "Công Nghệ", 3: "Kinh Doanh", 4: "Tâm Lý", 5: "Lịch Sử" };
+
+        let books = [];
+        let categories = [];
+        let suppliers = [];
+
+        function getAuthToken() { return localStorage.getItem('jwt_token'); }
+
+        function logout() {
+            localStorage.removeItem('jwt_token');
+            localStorage.removeItem('user_info');
+            window.location.href = '/ui/manager/login/';
+        }
+
+        async function load() {
+            const token = getAuthToken();
+            if (!token) { window.location.href = '/ui/manager/login/'; return; }
+
+            try {
+                const resProducts = await fetch('/api/product/products/');
+                let dat = await resProducts.json();
+                books = Array.isArray(dat.results) ? dat.results : dat;
+            } catch (e) {
+                console.error('Lỗi tải sản phẩm:', e);
+                alert('Lỗi tải dữ liệu sản phẩm!');
+                return;
+            }
+
+            // Load categories
+            try {
+                const resCategories = await fetch('/api/catalog/categories/');
+                if (resCategories.ok) {
+                    let catDat = await resCategories.json();
+                    categories = Array.isArray(catDat.results) ? catDat.results : catDat;
+                    CAT_NAMES = {};
+                    categories.forEach(c => CAT_NAMES[c.id] = c.name);
+                } else {
+                    console.warn('Không thể tải danh mục, status:', resCategories.status);
+                }
+            } catch (e) {
+                console.warn('Lỗi tải danh mục:', e);
+            }
+
+            // Load suppliers
+            try {
+                const resSuppliers = await fetch('/api/product/suppliers/');
+                if (resSuppliers.ok) {
+                    let supDat = await resSuppliers.json();
+                    suppliers = Array.isArray(supDat.results) ? supDat.results : supDat;
+                } else {
+                    console.warn('Không thể tải nhà cung cấp, status:', resSuppliers.status);
+                }
+            } catch (e) {
+                console.warn('Lỗi tải nhà cung cấp:', e);
+            }
+
+            populateSelects();
+            render();
+        }
+
+        function populateSelects() {
+            const catSelect = document.getElementById('category_id');
+            catSelect.innerHTML = '<option value="">-- Chọn danh mục --</option>' + categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+
+            const supSelect = document.getElementById('supplier');
+            supSelect.innerHTML = '<option value="">-- Chọn nhà cung cấp --</option>' + suppliers.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+        }
+
+        function render() {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            let filtered = books.filter(b =>
+                b.name.toLowerCase().includes(q) || b.brand.toLowerCase().includes(q) || String(b.id).includes(q)
+            );
+
+            filtered.sort((a, b) => b.id - a.id);
+
+            const tb = document.getElementById('tbody');
+
+            if (!filtered.length) {
+                tb.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 40px; color: var(--muted);">Không tìm thấy sách.</td></tr>`;
+                return;
+            }
+
+            tb.innerHTML = filtered.map(b => {
+                const img = b.image_url || COVERS[b.category_id] || COVERS.default;
+                const cat = CAT_NAMES[b.category_id] || `DM ${b.category_id}`;
+
+                return `
+                <tr>
+                    <td>#${b.id}</td>
+                    <td>
+                        <div style="display:flex; align-items:center;">
+                            <img src="${img}" class="book-img">
+                            <div>
+                                <div class="b-title">${b.name}</div>
+                                <div class="b-author">${b.brand}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${cat}</td>
+                    <td class="b-price">${parseFloat(b.price || 0).toLocaleString()}₫</td>
+                    <td>${b.stock}</td>
+                    <td style="text-align:right">
+                        <button class="btn btn-edit" onclick='openModal(${JSON.stringify(b).replace(/'/g, "&#39;")})'>Sửa</button>
+                        <button class="btn btn-danger" onclick="deleteBook(${b.id})">Xóa</button>
+                    </td>
+                </tr>
+                `;
+            }).join('');
+        }
+
+        // --- Modal & CRUD actions ---
+
+        function openModal(book = null) {
+            const m = document.getElementById('bookModal');
+            const title = document.getElementById('modalTitle');
+            const form = document.getElementById('bookForm');
+
+            form.reset();
+
+            if (book) {
+                title.textContent = 'Cập Nhật Sách #' + book.id;
+                document.getElementById('bookId').value = book.id;
+                document.getElementById('title').value = book.name;
+                document.getElementById('author').value = book.brand;
+                document.getElementById('sku').value = book.sku || '';
+                document.getElementById('description').value = book.description || '';
+                document.getElementById('image_url').value = book.image_url || '';
+                document.getElementById('price').value = book.price;
+                document.getElementById('stock').value = book.stock;
+                document.getElementById('category_id').value = book.category_id;
+                document.getElementById('weight').value = book.weight || 0;
+                document.getElementById('supplier').value = book.supplier || '';
+            } else {
+                title.textContent = 'Thêm Sản Phẩm Mới';
+                document.getElementById('bookId').value = '';
+                document.getElementById('sku').value = 'SKU-' + Math.floor(Math.random() * 1000000);
+                document.getElementById('image_url').value = '';
+                document.getElementById('weight').value = 0;
+                document.getElementById('supplier').value = '';
+                document.getElementById('category_id').value = '';
+            }
+
+            m.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('bookModal').classList.remove('active');
+        }
+
+        async function saveBook(e) {
+            e.preventDefault();
+            const btn = document.getElementById('saveBtn');
+            btn.disabled = true; btn.textContent = 'Đang lưu...';
+
+            const id = document.getElementById('bookId').value;
+            const payload = {
+                name: document.getElementById('title').value,
+                brand: document.getElementById('author').value,
+                sku: document.getElementById('sku').value,
+                description: document.getElementById('description').value,
+                image_url: document.getElementById('image_url').value,
+                price: document.getElementById('price').value,
+                stock: document.getElementById('stock').value,
+                category_id: document.getElementById('category_id').value,
+                weight: document.getElementById('weight').value || 0
+            };
+            
+            const supplierVal = document.getElementById('supplier').value;
+            if (supplierVal) {
+                payload.supplier = supplierVal;
+            } else {
+                payload.supplier = null;
+            }
+
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `/api/product/products/${id}/` : '/api/product/products/';
+
+            try {
+                const res = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + getAuthToken()
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (res.ok) {
+                    closeModal();
+                    await load();
+                } else {
+                    const errorData = await res.json();
+                    alert('Lỗi lưu sách: ' + JSON.stringify(errorData));
+                }
+            } catch (e) {
+                alert('Lỗi kết nối máy chủ!');
+            }
+
+            btn.disabled = false; btn.textContent = 'Lưu Lại';
+        }
+
+        async function deleteBook(id) {
+            if (!confirm('Bạn có chắc chắn muốn xóa sách #' + id + ' không? Xóa rồi không thể khôi phục.')) return;
+
+            try {
+                const res = await fetch(`/api/product/products/${id}/`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': 'Bearer ' + getAuthToken() }
+                });
+
+                if (res.ok || res.status === 204) {
+                    await load();
+                } else {
+                    alert('Lỗi xóa sách!');
+                }
+            } catch (e) {
+                alert('Lỗi mạng!');
+            }
+        }
+
+        load();
+    </script>
+</body>
+
+</html>

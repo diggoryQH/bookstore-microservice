@@ -23,9 +23,9 @@ class Order(models.Model):
 
 class OrderItem(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='items')
-    book_id = models.IntegerField()
+    product_id = models.IntegerField()
     quantity = models.IntegerField()
-    unit_price = models.DecimalField(max_digits=10, decimal_places=2)
+    unit_price = models.DecimalField(max_digits=12, decimal_places=2)
 
 class SagaLog(models.Model):
     """Tracks each step in the Saga orchestration for auditing and debugging."""

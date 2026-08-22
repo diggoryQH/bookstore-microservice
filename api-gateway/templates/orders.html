@@ -5,8 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>✧ Lịch Sử Đơn Hàng ✧ BookStore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&subset=vietnamese,latin-ext&display=swap"
     rel="stylesheet">
   <style>
     :root {
@@ -392,10 +394,10 @@
 
 <body>
   <nav id="nav">
-    <a href="/" class="brand">BookStore.</a>
+    <a href="/" class="brand">ShopVN.</a>
     <div class="nav-links">
       <a href="/">Khám Phá</a>
-      <a href="/ui/books/">Thư Viện</a>
+      <a href="/ui/products/">Sản Phẩm</a>
       <span id="nav-auth-links">
         <a href="/ui/login/">Đăng Nhập</a>
         <a href="/ui/register/">Đăng Ký</a>
@@ -412,7 +414,7 @@
 
   <div class="header">
     <h1>Lịch Sử Giao Dịch</h1>
-    <p>Theo dõi tiến trình và quản lý các ấn phẩm đã đặt mua</p>
+    <p>Theo dõi tiến trình và quản lý các sản phẩm đã đặt mua</p>
   </div>
 
 
@@ -479,7 +481,7 @@
       if (!getAuthToken() || !getUser().customer_id) return;
 
       try {
-        const r = await fetch('/api/book/books/');
+        const r = await fetch('/api/product/products/');
         let dat = await r.json();
         let b = Array.isArray(dat.results) ? dat.results : dat;
         if (Array.isArray(b)) b.forEach(x => bookMap[x.id] = x);
@@ -513,7 +515,7 @@
           <div class="empty-state">
             <span>📦</span>
             Chưa có giao dịch nào được ghi nhận.<br>Bắt đầu hành trình tri thức của bạn ngay hôm nay.
-            <br><a href="/ui/books/">Khám Phá Thư Viện</a>
+            <br><a href="/ui/products/">Khám Phá Sản Phẩm</a>
           </div>`;
         return;
       }
@@ -534,8 +536,8 @@
         const amt = parseFloat(o.total_amount || 0).toLocaleString();
 
         let itemsHtml = (o.items || []).map(i => {
-          const b = bookMap[i.book_id] || {};
-          const title = b.title || `Sách Mã #${i.book_id}`;
+          const b = bookMap[i.product_id] || {};
+          const title = b.title || `Sản phẩm Mã #${i.product_id}`;
           const cover = COVERS[b.category_id] || COVERS.default;
           return `
             <div class="i-row">
@@ -565,10 +567,10 @@
           </div>
           <div class="o-body" id="body-${o.id}">
             <div class="o-meta">
-              <div><span>Địa Chỉ Nhận Sách</span><p>${o.shipping_address || 'Không có thông tin'}</p></div>
+              <div><span>Địa Chỉ Nhận Sản phẩm</span><p>${o.shipping_address || 'Không có thông tin'}</p></div>
               <div><span>Hình Thức Thanh Toán</span><p>${o.payment_method === 'credit_card' ? 'Thẻ Tín Dụng' : o.payment_method === 'cod' ? 'Thanh Toán Khi Nhận' : o.payment_method || 'N/A'}</p></div>
             </div>
-            <h4 style="margin-bottom:12px;font-family:'Playfair Display';font-size:1.1rem">Chi tiết ấn phẩm</h4>
+            <h4 style="margin-bottom:12px;font-family:'Playfair Display';font-size:1.1rem">Chi tiết sản phẩm</h4>
             <div class="i-list">${itemsHtml}</div>
             
             ${o.status === 'pending' ? `<button class="btn-cancel" onclick="cancel(${o.id})">Hủy Bỏ Đơn Hàng Này</button>` : ''}
@@ -587,7 +589,7 @@
     }
 
     async function cancel(id) {
-      if (!confirm('Bạn có chắc chắn muốn hủy đơn đặt sách này không?')) return;
+      if (!confirm('Bạn có chắc chắn muốn hủy đơn đặt sản phẩm này không?')) return;
       try {
         const r = await fetch(`/api/order/orders/${id}/`, {
           method: 'PATCH',

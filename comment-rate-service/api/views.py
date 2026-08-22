@@ -10,29 +10,29 @@ class ReviewViewSet(viewsets.ModelViewSet):
     queryset = Review.objects.all()
     serializer_class = ReviewSerializer
 
-    @action(detail=False, methods=['get'], url_path='book/(?P<book_id>[^/.]+)')
-    def get_book_reviews(self, request, book_id=None):
-        """Get all reviews for a specific book."""
-        reviews = self.get_queryset().filter(book_id=book_id).order_by('-created_at')
+    @action(detail=False, methods=['get'], url_path='product/(?P<product_id>[^/.]+)')
+    def get_product_reviews(self, request, product_id=None):
+        """Get all reviews for a specific product."""
+        reviews = self.get_queryset().filter(product_id=product_id).order_by('-created_at')
         return Response(ReviewSerializer(reviews, many=True).data)
 
-    @action(detail=False, methods=['get'], url_path='book/(?P<book_id>[^/.]+)/avg')
-    def get_book_avg(self, request, book_id=None):
-        """Get average rating for a specific book."""
-        result = self.get_queryset().filter(book_id=book_id).aggregate(
+    @action(detail=False, methods=['get'], url_path='product/(?P<product_id>[^/.]+)/avg')
+    def get_product_avg(self, request, product_id=None):
+        """Get average rating for a specific product."""
+        result = self.get_queryset().filter(product_id=product_id).aggregate(
             avg_rating=Avg('rating'),
             total_reviews=Count('id'),
         )
         return Response({
-            'book_id': int(book_id),
+            'product_id': int(product_id),
             'avg_rating': round(result['avg_rating'], 2) if result['avg_rating'] else 0,
             'total_reviews': result['total_reviews'],
         })
 
-    @action(detail=False, methods=['get'], url_path='book/(?P<book_id>[^/.]+)/stats')
-    def get_book_stats(self, request, book_id=None):
-        """Get detailed rating statistics for a specific book."""
-        reviews = self.get_queryset().filter(book_id=book_id)
+    @action(detail=False, methods=['get'], url_path='product/(?P<product_id>[^/.]+)/stats')
+    def get_product_stats(self, request, product_id=None):
+        """Get detailed rating statistics for a specific product."""
+        reviews = self.get_queryset().filter(product_id=product_id)
         agg = reviews.aggregate(
             avg_rating=Avg('rating'),
             total_reviews=Count('id'),
@@ -43,7 +43,7 @@ class ReviewViewSet(viewsets.ModelViewSet):
             stars_1=Count('id', filter=Q(rating=1)),
         )
         return Response({
-            'book_id': int(book_id),
+            'product_id': int(product_id),
             'avg_rating': round(agg['avg_rating'], 2) if agg['avg_rating'] else 0,
             'total_reviews': agg['total_reviews'],
             'distribution': {
@@ -57,17 +57,17 @@ class ReviewViewSet(viewsets.ModelViewSet):
 
     @action(detail=False, methods=['get'], url_path='top-rated')
     def top_rated(self, request):
-        """Get book IDs with average rating > 4, ordered by rating desc."""
+        """Get product IDs with average rating > 4, ordered by rating desc."""
         min_rating = float(request.query_params.get('min_rating', 4.0))
         min_reviews = int(request.query_params.get('min_reviews', 1))
 
-        top_books = (
-            Review.objects.values('book_id')
+        top_products = (
+            Review.objects.values('product_id')
             .annotate(avg_rating=Avg('rating'), total_reviews=Count('id'))
             .filter(avg_rating__gte=min_rating, total_reviews__gte=min_reviews)
             .order_by('-avg_rating')
         )
-        return Response(list(top_books))
+        return Response(list(top_products))
 
 
 from rest_framework.views import APIView

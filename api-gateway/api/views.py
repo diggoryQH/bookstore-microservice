@@ -14,13 +14,13 @@ SERVICES = {
     "manager":    "http://manager-service:8000",
     "customer":   "http://customer-service:8000",
     "catalog":    "http://catalog-service:8000",
-    "book":       "http://book-service:8000",
+    "product":    "http://product-service:8000",
     "cart":       "http://cart-service:8000",
     "order":      "http://order-service:8000",
     "ship":       "http://ship-service:8000",
     "pay":        "http://pay-service:8000",
     "review":     "http://comment-rate-service:8000",
-    "recommend":  "http://recommender-ai-service:8000",
+    "recommend":  "http://ai-service:8000",
 }
 
 # Routes that don't require authentication
@@ -29,13 +29,17 @@ PUBLIC_ROUTES = [
     ('auth', 'auth/register'),
     ('auth', 'auth/manager/login'),
     ('auth', 'auth/verify'),
-    ('book', 'books'),
-    ('book', 'publishers'),
+    ('product', 'products'),
+    ('product', 'suppliers'),
     ('catalog', 'catalogs'),
+    ('catalog', 'categories'),
     ('review', 'comments'),
     ('review', 'ratings'),
     ('review', 'reviews'),
     ('recommend', 'recommendations'),
+    ('recommend', 'api/ai-recommend'),
+    ('recommend', 'api/predict'),
+    ('recommend', 'api/chat'),
 ]
 
 # Routes that require manager role
@@ -99,7 +103,7 @@ def proxy_request(request, service_name, path):
                 status=403
             )
 
-    url = f"{service_url}/{path}/"
+    url = f"{service_url}/{path.strip('/')}/"
     method = request.method
     headers = {
         k: v for k, v in request.headers.items()
@@ -119,7 +123,7 @@ def proxy_request(request, service_name, path):
             body = dict(request.POST)
 
     try:
-        kwargs = dict(params=request.GET, headers=headers, timeout=8)
+        kwargs = dict(params=request.GET, headers=headers, timeout=30)
         if method == 'GET':
             resp = requests.get(url, **kwargs)
         elif method == 'POST':
@@ -144,13 +148,13 @@ def proxy_request(request, service_name, path):
 
 # ─── UI Views ─────────────────────────────────────────────────────────────────
 
-def ui_books(request):
-    """Book catalog page — data loaded via JS from /api/book/books/"""
-    return render(request, "books.html")
+def ui_products(request):
+    """Product catalog page — data loaded via JS from /api/product/products/"""
+    return render(request, "products.html")
 
-def ui_book_detail(request, book_id):
-    """Book detail page — data loaded via JS"""
-    return render(request, "book_detail.html", {"book_id": book_id})
+def ui_product_detail(request, product_id):
+    """Product detail page — data loaded via JS"""
+    return render(request, "product_detail.html", {"product_id": product_id})
 
 def ui_cart(request, customer_id):
     """Shopping cart page — data loaded via JS"""
@@ -168,9 +172,9 @@ def ui_manager_orders(request):
     """Manager dashboard for viewing and updating system orders"""
     return render(request, "manager_orders.html")
 
-def ui_manager_books(request):
-    """Manager dashboard for CRUD operations on books"""
-    return render(request, "manager_books.html")
+def ui_manager_products(request):
+    """Manager dashboard for CRUD operations on products"""
+    return render(request, "manager_products.html")
 
 def ui_login(request):
     """User login page"""
@@ -183,3 +187,7 @@ def ui_register(request):
 def ui_manager_login(request):
     """Manager login page"""
     return render(request, "manager_login.html")
+
+def ui_chat(request, customer_id):
+    """AI Shopping Assistant Chat Interface"""
+    return render(request, "chat.html", {"customer_id": customer_id})

@@ -1,6 +1,6 @@
 # Bookstore Microservice System
 
-A Domain-Driven Design (DDD) decomposed bookstore application using Django REST Framework and Docker.
+A Domain-Driven Design (DDD) decomposed ecommerce application using Django REST Framework and Docker.
 
 ## Running
 

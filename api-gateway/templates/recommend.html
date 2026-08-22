@@ -5,8 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>✧ Dành Cho Bạn ✧ BookStore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&subset=vietnamese,latin-ext&display=swap"
     rel="stylesheet">
   <style>
     :root {
@@ -304,10 +306,10 @@
 
 <body>
   <nav id="nav">
-    <a href="/" class="brand">BookStore.</a>
+    <a href="/" class="brand">ShopVN.</a>
     <div class="nav-links">
       <a href="/">Khám Phá</a>
-      <a href="/ui/books/">Thư Viện</a>
+      <a href="/ui/products/">Sản Phẩm</a>
       <span id="nav-auth-links">
         <a href="/ui/login/">Đăng Nhập</a>
         <a href="/ui/register/">Đăng Ký</a>
@@ -324,7 +326,7 @@
 
   <section class="header">
     <h1>Khám Phá Tâm Điểm</h1>
-    <p>Thuật toán thông minh của chúng tôi đã tinh chọn riêng những ấn phẩm hoàn hảo nhất phù hợp với gu thưởng thức tri
+    <p>Thuật toán thông minh của chúng tôi đã tinh chọn riêng những sản phẩm hoàn hảo nhất phù hợp với gu thưởng thức tri
       thức của bạn.</p>
   </section>
 
@@ -333,7 +335,7 @@
   <div class="grid" id="grid">
     <div class="empty-state">
       <h3>Hệ thống đang phân tích...</h3>
-      <p>Đang tìm kiếm sách phù hợp với bạn nhất</p>
+      <p>Đang tìm kiếm sản phẩm phù hợp với bạn nhất</p>
     </div>
   </div>
 
@@ -392,7 +394,7 @@
       if (!getAuthToken() || !getUser().customer_id) return;
 
       try {
-        const res = await fetch('/api/book/books/');
+        const res = await fetch('/api/product/products/');
         let dat = await res.json();
         let b = Array.isArray(dat.results) ? dat.results : dat;
         if (Array.isArray(b)) b.forEach(x => bookMap[x.id] = x);
@@ -423,30 +425,35 @@
       if (!arr.length) arr = recs; // fallback show all if API didn't filter
 
       if (!arr.length) {
-        el.innerHTML = `<div class="empty-state"><h3>Chưa Đủ Dữ Liệu</h3><p>Hãy mua thêm sách để AI tìm hiểu sở thích của bạn.</p></div>`;
+        el.innerHTML = `<div class="empty-state"><h3>Chưa Đủ Dữ Liệu</h3><p>Hãy mua thêm sản phẩm để AI tìm hiểu sở thích của bạn.</p></div>`;
         return;
       }
 
       el.innerHTML = arr.sort((a, b) => b.score - a.score).map((r, idx) => {
-        const b = bookMap[r.book_id] || { title: `Sách Tuyệt Phẩm #${r.book_id}`, author: 'Tác giả ẩn danh', price: 120000, category_id: 'default' };
-        const match = Math.round(r.score * 100);
+        const b = bookMap[r.product_id] || { name: `Sản phẩm #${r.product_id}`, brand: '', price: 120000, category_id: 'default' };
+        const productName = b.name || b.title || `Sản phẩm #${r.product_id}`;
+        const productBrand = b.brand || b.author || '';
+        // Score is on a 1-5 scale; convert to a percentage (out of 5)
+        const match = Math.min(Math.round((r.score / 5) * 100), 99);
         const st = (idx === 0) ? 'Top Lựa Chọn' : (match > 85 ? 'Rất Phù Hợp' : 'Có Thể Thích');
+        const reason = r.reason || '';
 
         return `
         <div class="card">
           <div class="cover-wrap">
-            <img class="cover" src="${COVERS[b.category_id] || COVERS.default}" alt="cover">
+            <img class="cover" src="${b.image_url || COVERS[b.category_id] || COVERS.default}" alt="cover"
+                 onerror="this.src='${COVERS[b.category_id] || COVERS.default}'">
             <div class="cover-overlay"></div>
             <div class="ai-badge"><span>❖</span> Lựa Chọn ${match}%</div>
           </div>
           <div class="card-body">
             <div style="font-size:0.75rem;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;font-weight:700;">${st}</div>
-            <h3 class="title">${b.title}</h3>
-            <div class="author">Bởi ${b.author}</div>
-            
+            <h3 class="title">${productName}</h3>
+            <div class="author">${productBrand ? 'Bởi ' + productBrand : ''}</div>
+            ${reason ? `<div style="font-size:0.8rem;color:var(--muted);margin-bottom:12px;line-height:1.4;">${reason}</div>` : ''}
             <div class="card-footer">
               <span class="price">${parseInt(b.price || 150000).toLocaleString()}₫</span>
-              <button class="btn-add" onclick="add(${r.book_id})">Bỏ Vào Túi</button>
+              <button class="btn-add" onclick="add(${r.product_id})">Bỏ Vào Túi</button>
             </div>
           </div>
         </div>
@@ -462,9 +469,9 @@
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + getAuthToken()
           },
-          body: JSON.stringify({ book_id: id, quantity: 1 })
+          body: JSON.stringify({ product_id: id, quantity: 1 })
         });
-        if (r.ok) showToast('Đã thêm ấn phẩm vào giỏ!');
+        if (r.ok) showToast('Đã thêm sản phẩm vào giỏ!');
         else {
           const data = await r.json();
           showToast(data.detail || 'Không thể thêm vào giỏ', true);

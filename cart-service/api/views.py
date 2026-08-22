@@ -6,7 +6,7 @@ from .models import Cart, CartItem
 from .serializers import CartSerializer, CartItemSerializer
 import requests
 
-BOOK_SERVICE_URL = "http://book-service:8000"
+PRODUCT_SERVICE_URL = "http://product-service:8000"
 
 class CartViewSet(viewsets.ModelViewSet):
     queryset = Cart.objects.all()
@@ -16,24 +16,24 @@ class CartViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=['post'], url_path='items')
     def add_item(self, request, customer_id=None):
         cart, _ = Cart.objects.get_or_create(customer_id=customer_id)
-        book_id = request.data.get('book_id')
+        product_id = request.data.get('product_id')
         quantity = int(request.data.get('quantity', 1))
 
-        if not book_id:
-            return Response({"error": "book_id is required"}, status=status.HTTP_400_BAD_REQUEST)
+        if not product_id:
+            return Response({"error": "product_id is required"}, status=status.HTTP_400_BAD_REQUEST)
 
         try:
-            r = requests.get(f"{BOOK_SERVICE_URL}/books/{book_id}/", timeout=5)
+            r = requests.get(f"{PRODUCT_SERVICE_URL}/products/{product_id}/", timeout=5)
             if r.status_code != 200:
-                return Response({"error": "Book not found"}, status=status.HTTP_404_NOT_FOUND)
+                return Response({"error": "Product not found"}, status=status.HTTP_404_NOT_FOUND)
             
-            book_data = r.json()
-            unit_price = book_data["price"]
+            product_data = r.json()
+            unit_price = product_data["price"]
         except requests.RequestException:
-            return Response({"error": "Book service unavailable"}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+            return Response({"error": "Product service unavailable"}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
 
         item, created = CartItem.objects.get_or_create(
-            cart=cart, book_id=book_id,
+            cart=cart, product_id=product_id,
             defaults={'unit_price': unit_price, 'quantity': quantity}
         )
         if not created:

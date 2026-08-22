@@ -5,8 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>✧ Giỏ Hàng ✧ BookStore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&subset=vietnamese,latin-ext&display=swap"
     rel="stylesheet">
   <style>
     :root {
@@ -451,10 +453,10 @@
 
 <body>
   <nav id="nav">
-    <a href="/" class="brand">BookStore.</a>
+    <a href="/" class="brand">ShopVN.</a>
     <div class="nav-links">
       <a href="/">Khám Phá</a>
-      <a href="/ui/books/">Thư Viện</a>
+      <a href="/ui/products/">Sản Phẩm</a>
       <span id="nav-auth-links">
         <a href="/ui/login/">Đăng Nhập</a>
         <a href="/ui/register/">Đăng Ký</a>
@@ -463,15 +465,16 @@
         <a href="#" id="nav-cart-link" class="active">Giỏ Hàng</a>
         <a href="#" id="nav-orders-link">Đơn Hàng</a>
         <a href="#" id="nav-recommend-link">Dành Cho Bạn</a>
-        <a href="#" onclick="logout()" style="color:var(--error)">Đăng Xuất</a>
-        <span style="color:var(--primary);font-weight:600" id="nav-username"></span>
+        <a href="#" id="nav-chat-link" style="color:var(--primary); font-weight:600;">✨ Chat AI</a>
+        <a href="#" onclick="logout()" style="color:var(--danger)">Đăng Xuất</a>
+        <span style="color:#fff;font-weight:600;margin-left:10px" id="nav-username"></span>
       </span>
     </div>
   </nav>
 
   <div class="header">
     <h1>Túi Mua Sắm</h1>
-    <p>Kiểm tra lại các ấn phẩm tuyệt vời bạn đã chọn</p>
+    <p>Kiểm tra lại các sản phẩm tuyệt vời bạn đã chọn</p>
   </div>
 
 
@@ -487,7 +490,7 @@
     <div>
       <div class="summary">
         <h3>Tổng Quan Đơn Hàng</h3>
-        <div class="row"><span>Số lượng sách</span><span class="val" id="sumQty">0</span></div>
+        <div class="row"><span>Số lượng sản phẩm</span><span class="val" id="sumQty">0</span></div>
         <div class="row"><span>Tạm tính</span><span class="val" id="sumSub">0₫</span></div>
         <div class="row"><span>Giao hàng</span><span class="val" style="color:var(--success)">Miễn phí toàn quốc</span>
         </div>
@@ -495,7 +498,7 @@
 
         <div class="form-group">
           <label class="label">Thông tin giao nhận</label>
-          <input type="text" id="ship" class="input" placeholder="Nhập địa chỉ nhận sách...">
+          <input type="text" id="ship" class="input" placeholder="Nhập địa chỉ nhận sản phẩm...">
         </div>
         <div class="form-group" style="margin-top:0">
           <label class="label">Thanh toán</label>
@@ -503,17 +506,26 @@
             <option value="credit_card">Thẻ Tín Dụng / Ghi Nợ</option>
             <option value="e_wallet">Ví Điện Tử (Apple Pay, Momo)</option>
             <option value="bank_transfer">Chuyển Khoản Ngân Hàng</option>
-            <option value="cod">Thanh Toán Khi Nhận Sách</option>
+            <option value="cod">Thanh Toán Khi Nhận Sản phẩm</option>
           </select>
         </div>
 
-        <button class="btn-submit" id="btnPlace" onclick="placeOrder()">Xác Nhận Đặt Sách</button>
+        <button class="btn-submit" id="btnPlace" onclick="placeOrder()">Xác Nhận Đặt Sản phẩm</button>
 
         <div class="success-box" id="successBox">
           <h4>Giao dịch thành công!</h4>
-          <p>Ấn phẩm sẽ sớm được gửi tới bạn.</p>
+          <p>Sản phẩm sẽ sớm được gửi tới bạn.</p>
           <a href="#" id="linkOrders">Theo dõi tiến trình vận chuyển →</a>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout" style="margin-top: 20px; grid-template-columns: 1fr;">
+    <div class="cart-box">
+      <h2 style="color: var(--primary);">✨ AI Knowledge Base: Có thể bạn cũng thích</h2>
+      <div id="ai-recs" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:20px; padding: 10px 0;">
+         <div class="empty-state">Đang phân tích dữ liệu...</div>
       </div>
     </div>
   </div>
@@ -553,6 +565,7 @@
         document.getElementById('nav-cart-link').href = '/ui/cart/' + cid + '/';
         document.getElementById('nav-orders-link').href = '/ui/orders/' + cid + '/';
         document.getElementById('nav-recommend-link').href = '/ui/recommendations/' + cid + '/';
+        document.getElementById('nav-chat-link').href = '/ui/chat/' + cid + '/';
         document.getElementById('linkOrders').href = '/ui/orders/' + cid + '/';
       } else {
         authLinks.style.display = 'inline';
@@ -571,7 +584,7 @@
       if (!getAuthToken() || !getUser().customer_id) return;
 
       try {
-        const r = await fetch('/api/book/books/');
+        const r = await fetch('/api/product/products/');
         let dat = await r.json();
         let b = Array.isArray(dat.results) ? dat.results : dat;
         if (Array.isArray(b)) b.forEach(x => bookMap[x.id] = x);
@@ -590,6 +603,42 @@
         items = d.items || [];
       } catch { items = []; }
       render();
+      loadAiRecs();
+    }
+
+    async function loadAiRecs() {
+      try {
+        const r = await fetch(`/api/recommend/api/ai-recommend/?user_id=${curCust}&context=cart`, {
+          headers: { 'Authorization': 'Bearer ' + getAuthToken() }
+        });
+        if (r.ok) {
+          const d = await r.json();
+          renderAi(d.recommendations || []);
+        } else {
+          document.getElementById('ai-recs').innerHTML = '<span style="color:var(--muted)">Gợi ý AI hiện tại chưa khả dụng.</span>';
+        }
+      } catch (e) {
+          document.getElementById('ai-recs').innerHTML = '<span style="color:var(--muted)">Không thể lấy gợi ý AI lúc này.</span>';
+      }
+    }
+
+    function renderAi(recs) {
+       if(!recs.length) {
+          document.getElementById('ai-recs').innerHTML = '<span style="color:var(--muted)">Chưa đủ dữ liệu để gợi ý.</span>';
+          return;
+       }
+       document.getElementById('ai-recs').innerHTML = recs.map(r => {
+           const cover = bookMap[r.product_id] ? (COVERS[bookMap[r.product_id].category_id] || COVERS.default) : COVERS.default;
+           return `
+           <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+              <img src="${cover}" style="width: 100%; height: 140px; object-fit: cover;">
+              <div style="padding: 12px; flex: 1; display:flex; flex-direction:column;">
+                 <div style="font-size: 0.95rem; font-weight: 600; margin-bottom: 8px;">${r.product_name}</div>
+                 <div style="font-size: 0.75rem; color: var(--accent); margin-bottom: 12px;">${r.reason}</div>
+                 <button class="btn-submit" style="padding: 8px; font-size: 0.85rem; margin-top:auto;" onclick="window.location.href='/ui/products/${r.product_id}/'">Xem Ngay</button>
+              </div>
+           </div>`;
+       }).join('');
     }
 
     function render() {
@@ -598,7 +647,7 @@
         document.getElementById('list').innerHTML = `
           <div class="empty-state">
             <span>🛒</span>
-            Túi mua sắm của bạn đang trống.<br>Hãy thêm vài ấn phẩm để bắt đầu.
+            Túi mua sắm của bạn đang trống.<br>Hãy thêm vài sản phẩm để bắt đầu.
           </div>`;
         updateSum(0, 0);
         document.getElementById('btnPlace').disabled = true;
@@ -606,10 +655,10 @@
       }
       document.getElementById('btnPlace').disabled = false;
       document.getElementById('list').innerHTML = items.map(item => {
-        const b = bookMap[item.book_id] || {};
-        const title = b.title || `Sách Mã #${item.book_id}`;
-        const author = b.author || '';
-        const cover = COVERS[b.category_id] || COVERS.default;
+        const b = bookMap[item.product_id] || {};
+        const title = b.name || `Sản phẩm Mã #${item.product_id}`;
+        const author = b.brand || '';
+        const cover = b.image_url || COVERS[b.category_id] || COVERS.default;
         const p = parseInt(item.unit_price);
         return `
         <div class="item">
@@ -663,14 +712,14 @@
           method: 'DELETE',
           headers: { 'Authorization': 'Bearer ' + getAuthToken() }
         });
-        if (r.ok || r.status === 204) { toast('Đã bỏ ấn phẩm khỏi túi'); load(); }
+        if (r.ok || r.status === 204) { toast('Đã bỏ sản phẩm khỏi túi'); load(); }
       } catch { }
     }
 
     async function placeOrder() {
       const addr = document.getElementById('ship').value.trim();
       const pay = document.getElementById('pay').value;
-      if (!addr) { toast('Vui lòng nhập địa chỉ nhận sách', true); return; }
+      if (!addr) { toast('Vui lòng nhập địa chỉ nhận sản phẩm', true); return; }
 
       const btn = document.getElementById('btnPlace');
       btn.disabled = true; btn.textContent = 'Đang Xử Lý Giao Dịch...';
@@ -690,11 +739,11 @@
           load();
         } else {
           toast('Giao dịch bị từ chối', true);
-          btn.disabled = false; btn.textContent = 'Xác Nhận Đặt Sách';
+          btn.disabled = false; btn.textContent = 'Xác Nhận Đặt Sản phẩm';
         }
       } catch (e) {
         toast('Lỗi kết nối máy chủ', true);
-        btn.disabled = false; btn.textContent = 'Xác Nhận Đặt Sách';
+        btn.disabled = false; btn.textContent = 'Xác Nhận Đặt Sản phẩm';
       }
     }
 

@@ -29,7 +29,7 @@ def _get_connection():
 
 def publish_event(event_type, data):
     """
-    Publish an event to the bookstore_events exchange.
+    Publish an event to the store_events exchange.
     event_type: e.g. 'order.created', 'order.confirmed', 'payment.reserved'
     data: dict payload
     """

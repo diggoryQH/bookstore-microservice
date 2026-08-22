@@ -4,9 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>✧ B O O K S T O R E ✧ M I C R O S E R V I C E</title>
+    <title>✧ S H O P ✧ M I C R O S E R V I C E</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&subset=vietnamese,latin-ext&display=swap"
         rel="stylesheet">
     <style>
         :root {
@@ -327,10 +329,10 @@
 
 <body>
     <nav id="nav">
-        <a href="/" class="brand">BookStore.</a>
+        <a href="/" class="brand">ShopVN.</a>
         <div class="nav-links">
             <a href="/" class="active">Khám Phá</a>
-            <a href="/ui/books/">Thư Viện</a>
+            <a href="/ui/products/">Sản Phẩm</a>
             <span id="nav-auth-links">
                 <a href="/ui/login/">Đăng Nhập</a>
                 <a href="/ui/register/">Đăng Ký</a>
@@ -348,11 +350,11 @@
     <div class="hero">
         <div class="hero-content">
             <div class="badge">Kiến Trúc Microservice Hiện Đại</div>
-            <h1>Trải Nghiệm Đọc Sách Hoàn Mỹ.</h1>
+            <h1>Mua Sắm Đa Dạng, Trải Nghiệm Hoàn Hảo.</h1>
             <p class="lead">Hệ thống phân tán mạnh mẽ kết hợp cùng sức mạnh AI, mang đến những gợi ý cá nhân hóa và quy
-                trình mua sắm mượt mà nhất mà bạn từng thấy.</p>
+                trình mua sắm mượt mà nhất — từ điện tử, thời trang đến gia dụng.</p>
             <div class="btn-wrap">
-                <a href="/ui/books/" class="btn btn-primary">Khám Phá Sách</a>
+                <a href="/ui/products/" class="btn btn-primary">Khám Phá Sản Phẩm</a>
                 <a href="/ui/cart/1/" class="btn btn-secondary">Đến Túi Mua Sắm</a>
             </div>
         </div>
@@ -360,12 +362,12 @@
 
     <div class="stats" id="stats">
         <div class="stat-card">
-            <div class="s-val" id="s_books">0</div>
-            <div class="s-lbl">Ấn Phẩm</div>
+            <div class="s-val" id="s_products">0</div>
+            <div class="s-lbl">Sản Phẩm</div>
         </div>
         <div class="stat-card">
             <div class="s-val" id="s_users">0</div>
-            <div class="s-lbl">Độc Giả</div>
+            <div class="s-lbl">Khách Hàng</div>
         </div>
         <div class="stat-card">
             <div class="s-val" id="s_orders">0</div>
@@ -390,19 +392,19 @@
                 <p>Cửa ngõ duy nhất tiếp nhận request, định tuyến và trả về giao diện bóng bẩy này.</p>
             </div>
             <div class="ms-card">
-                <div class="ms-icon">📚</div>
-                <h3>Book Service</h3>
-                <p>Quản lý danh mục sách với hàng trăm nghìn đầu sách được tổ chức khoa học.</p>
+                <div class="ms-icon">🛍️</div>
+                <h3>Product Service</h3>
+                <p>Quản lý kho sản phẩm đa dạng: điện tử, thời trang, gia dụng, mỹ phẩm và nhiều hơn nữa.</p>
             </div>
             <div class="ms-card">
                 <div class="ms-icon">🛒</div>
                 <h3>Cart Service</h3>
-                <p>Phiên mua sắm liên tục, lưu trữ thông tin giỏ hàng realtime cho từng độc giả.</p>
+                <p>Phiên mua sắm liên tục, lưu trữ thông tin giỏ hàng realtime cho từng khách hàng.</p>
             </div>
             <div class="ms-card">
                 <div class="ms-icon">🧠</div>
                 <h3>AI Recommender</h3>
-                <p>Thuật toán machine learning phân tích sở thích để gợi ý sách chuẩn xác nhất.</p>
+                <p>Thuật toán machine learning phân tích sở thích để gợi ý sản phẩm chuẩn xác nhất.</p>
             </div>
             <div class="ms-card">
                 <div class="ms-icon">📦</div>
@@ -412,13 +414,13 @@
             <div class="ms-card">
                 <div class="ms-icon">👤</div>
                 <h3>Customer Service</h3>
-                <p>Quản lý hồ sơ cá nhân hóa của độc giả và bảo mật dữ liệu cấp độ cao.</p>
+                <p>Quản lý hồ sơ cá nhân hóa của khách hàng và bảo mật dữ liệu cấp độ cao.</p>
             </div>
         </div>
     </div>
 
     <footer>
-        &copy; 2026 BookStore Microservice Architecture. Đồ Án Chuyên Nghiệp.
+        &copy; 2026 ShopVN Microservice Architecture. Đồ Án Chuyên Nghiệp.
     </footer>
 
     <script>
@@ -430,17 +432,17 @@
 
         async function fetchStats() {
             try {
-                const p1 = fetch('/api/book/books/').then(r => r.json());
+                const p1 = fetch('/api/product/products/').then(r => r.json());
                 const p2 = fetch('/api/order/orders/').then(r => r.json());
                 const p3 = fetch('/api/customer/customers/').then(r => r.json());
 
                 const [d1, d2, d3] = await Promise.all([p1, p2, p3]);
 
-                let cBooks = Array.isArray(d1.results) ? d1.results.length : (Array.isArray(d1) ? d1.length : 54);
+                let cProducts = Array.isArray(d1.results) ? d1.results.length : (Array.isArray(d1) ? d1.length : 15);
                 let cOrd = Array.isArray(d2.results) ? d2.results.length : (Array.isArray(d2) ? d2.length : 120);
                 let cUsr = Array.isArray(d3.results) ? d3.results.length : (Array.isArray(d3) ? d3.length : 25);
 
-                animateValue("s_books", 0, cBooks, 1500);
+                animateValue("s_products", 0, cProducts, 1500);
                 animateValue("s_orders", 0, cOrd, 1500);
                 animateValue("s_users", 0, cUsr, 1500);
             } catch (e) { }
@@ -490,6 +492,7 @@
         }
 
         updateNavAuth();
+
     </script>
 </body>
 

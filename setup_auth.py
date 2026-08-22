@@ -8,11 +8,13 @@ Usage:
 import psycopg2
 from psycopg2 import sql
 import hashlib, os
+from dotenv import load_dotenv
+load_dotenv()
 
 PG_HOST = 'localhost'
 PG_PORT = 5432
 PG_USER = 'postgres'
-PG_PASSWORD = 'Hung200204@'
+PG_PASSWORD = os.environ.get('DB_PASSWORD', '')
 
 DATABASES_TO_CREATE = ['auth-service', 'api-gateway']
 

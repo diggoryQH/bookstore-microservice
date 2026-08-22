@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'jwt-auth-service-secret-key-change-in-production'
-JWT_SECRET = os.environ.get('JWT_SECRET', 'bookstore-jwt-secret-2024')
+JWT_SECRET = os.environ.get('JWT_SECRET', '')
 JWT_EXPIRY_HOURS = int(os.environ.get('JWT_EXPIRY_HOURS', '24'))
 DEBUG = True
 ALLOWED_HOSTS = ['*']
@@ -44,7 +44,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': os.environ.get('DB_NAME', 'auth-service'),
         'USER': os.environ.get('DB_USER', 'postgres'),
-        'PASSWORD': os.environ.get('DB_PASSWORD', 'Hung200204@'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', ''),
         'HOST': os.environ.get('DB_HOST', 'host.docker.internal'),
         'PORT': os.environ.get('DB_PORT', '5432'),
     }

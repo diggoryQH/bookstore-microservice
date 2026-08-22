@@ -19,10 +19,10 @@ services:
     environment:
       - DB_NAME=auth-service
       - DB_USER=postgres
-      - DB_PASSWORD=Hung200204@
+      - DB_PASSWORD=${DB_PASSWORD}
       - DB_HOST=host.docker.internal
       - DB_PORT=5432
-      - JWT_SECRET=bookstore-jwt-secret-2024
+      - JWT_SECRET=${JWT_SECRET}
       - CUSTOMER_SERVICE_URL=http://customer-service:8000
     depends_on:
       - rabbitmq
@@ -34,7 +34,7 @@ services:
     environment:
       - DB_NAME=staff-service
       - DB_USER=postgres
-      - DB_PASSWORD=Hung200204@
+      - DB_PASSWORD=${DB_PASSWORD}
       - DB_HOST=host.docker.internal
       - DB_PORT=5432
       - RABBITMQ_HOST=rabbitmq
@@ -46,7 +46,7 @@ services:
     environment:
       - DB_NAME=manager-service
       - DB_USER=postgres
-      - DB_PASSWORD=Hung200204@
+      - DB_PASSWORD=${DB_PASSWORD}
       - DB_HOST=host.docker.internal
       - DB_PORT=5432
       - RABBITMQ_HOST=rabbitmq
@@ -58,7 +58,7 @@ services:
     environment:
       - DB_NAME=customer-service
       - DB_USER=postgres
-      - DB_PASSWORD=Hung200204@
+      - DB_PASSWORD=${DB_PASSWORD}
       - DB_HOST=host.docker.internal
       - DB_PORT=5432
       - RABBITMQ_HOST=rabbitmq
@@ -70,19 +70,19 @@ services:
     environment:
       - DB_NAME=catalog-service
       - DB_USER=postgres
-      - DB_PASSWORD=Hung200204@
+      - DB_PASSWORD=${DB_PASSWORD}
       - DB_HOST=host.docker.internal
       - DB_PORT=5432
       - RABBITMQ_HOST=rabbitmq
 
-  book-service:
-    build: ./book-service
+  product-service:
+    build: ./product-service
     ports: [ "8005:8000" ]
     extra_hosts: [ "host.docker.internal:host-gateway" ]
     environment:
-      - DB_NAME=book-service
+      - DB_NAME=product-service
       - DB_USER=postgres
-      - DB_PASSWORD=Hung200204@
+      - DB_PASSWORD=${DB_PASSWORD}
       - DB_HOST=host.docker.internal
       - DB_PORT=5432
       - RABBITMQ_HOST=rabbitmq
@@ -94,7 +94,7 @@ services:
     environment:
       - DB_NAME=cart-service
       - DB_USER=postgres
-      - DB_PASSWORD=Hung200204@
+      - DB_PASSWORD=${DB_PASSWORD}
       - DB_HOST=host.docker.internal
       - DB_PORT=5432
       - RABBITMQ_HOST=rabbitmq
@@ -106,7 +106,7 @@ services:
     environment:
       - DB_NAME=order-service
       - DB_USER=postgres
-      - DB_PASSWORD=Hung200204@
+      - DB_PASSWORD=${DB_PASSWORD}
       - DB_HOST=host.docker.internal
       - DB_PORT=5432
       - RABBITMQ_HOST=rabbitmq
@@ -123,7 +123,7 @@ services:
     environment:
       - DB_NAME=ship-service
       - DB_USER=postgres
-      - DB_PASSWORD=Hung200204@
+      - DB_PASSWORD=${DB_PASSWORD}
       - DB_HOST=host.docker.internal
       - DB_PORT=5432
       - RABBITMQ_HOST=rabbitmq
@@ -135,7 +135,7 @@ services:
     environment:
       - DB_NAME=pay-service
       - DB_USER=postgres
-      - DB_PASSWORD=Hung200204@
+      - DB_PASSWORD=${DB_PASSWORD}
       - DB_HOST=host.docker.internal
       - DB_PORT=5432
       - RABBITMQ_HOST=rabbitmq
@@ -147,22 +147,47 @@ services:
     environment:
       - DB_NAME=comment-rate-service
       - DB_USER=postgres
-      - DB_PASSWORD=Hung200204@
+      - DB_PASSWORD=${DB_PASSWORD}
       - DB_HOST=host.docker.internal
       - DB_PORT=5432
       - RABBITMQ_HOST=rabbitmq
 
-  recommender-ai-service:
-    build: ./recommender-ai-service
+  neo4j:
+    image: neo4j:5-community
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      - NEO4J_AUTH=neo4j/${NEO4J_PASSWORD}
+      - NEO4J_PLUGINS=["apoc"]
+    volumes:
+      - neo4j_data:/data
+    healthcheck:
+      test: cypher-shell -u neo4j -p $$NEO4J_PASSWORD "RETURN 1"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  ai-service:
+    build: ./ai-service
     ports: [ "8011:8000" ]
     extra_hosts: [ "host.docker.internal:host-gateway" ]
     environment:
       - DB_NAME=recommender-ai-service
       - DB_USER=postgres
-      - DB_PASSWORD=Hung200204@
+      - DB_PASSWORD=${DB_PASSWORD}
       - DB_HOST=host.docker.internal
       - DB_PORT=5432
       - RABBITMQ_HOST=rabbitmq
+      - NEO4J_URI=bolt://neo4j:7687
+      - NEO4J_USER=neo4j
+      - NEO4J_PASSWORD=${NEO4J_PASSWORD}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    volumes:
+      - ./ai-service:/app
+    depends_on:
+      neo4j:
+        condition: service_healthy
 
   api-gateway:
     build: ./api-gateway
@@ -171,21 +196,27 @@ services:
     environment:
       - DB_NAME=api-gateway
       - DB_USER=postgres
-      - DB_PASSWORD=Hung200204@
+      - DB_PASSWORD=${DB_PASSWORD}
       - DB_HOST=host.docker.internal
       - DB_PORT=5432
       - AUTH_SERVICE_URL=http://auth-service:8000
+    volumes:
+      - ./api-gateway:/app
     depends_on:
       - auth-service
       - staff-service
       - manager-service
       - customer-service
       - catalog-service
-      - book-service
+      - product-service
       - cart-service
       - order-service
       - ship-service
       - pay-service
       - comment-rate-service
-      - recommender-ai-service
+      - ai-service
       - rabbitmq
+      - neo4j
+
+volumes:
+  neo4j_data:

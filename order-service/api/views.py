@@ -51,7 +51,7 @@ class OrderViewSet(viewsets.ModelViewSet):
             for item in items:
                 OrderItem.objects.create(
                     order=order,
-                    book_id=item['book_id'],
+                    product_id=item['product_id'],
                     quantity=item['quantity'],
                     unit_price=item['unit_price']
                 )
@@ -108,7 +108,7 @@ class OrderViewSet(viewsets.ModelViewSet):
         for item in items:
             OrderItem.objects.create(
                 order=order,
-                book_id=item['book_id'],
+                product_id=item['product_id'],
                 quantity=item['quantity'],
                 unit_price=item['unit_price']
             )
